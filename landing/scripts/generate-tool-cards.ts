@@ -16,6 +16,7 @@
  * local Windows and the Linux build container, matching ONDA's terminal look.
  */
 import sharp from 'sharp'
+import { cachedPng } from './lib/png-cache'
 import { mkdirSync, writeFileSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
@@ -131,7 +132,7 @@ async function main() {
   for (const t of TOOLS) {
     if (t.path) continue // lives outside /tools, has its own OG image
     const svg = toolSvg(t.name, t.category, t.badge)
-    const png = await sharp(Buffer.from(svg)).png({ quality: 90 }).toBuffer()
+    const png = await cachedPng(svg, 'png-q90', () => sharp(Buffer.from(svg)).png({ quality: 90 }).toBuffer())
     writeFileSync(join(outDir, `${t.slug}.png`), png)
     n++
   }

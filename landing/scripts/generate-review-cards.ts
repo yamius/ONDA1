@@ -26,6 +26,7 @@
  * verified to render on both local Windows and the Replit Linux container.
  */
 import sharp from 'sharp'
+import { cachedPng } from './lib/png-cache'
 import { mkdirSync, writeFileSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
@@ -154,13 +155,13 @@ async function main() {
   let n = 0
   for (const r of reviews) {
     const svg = reviewSvg(r.name, r.brand, r.category, r.overallScore)
-    const png = await sharp(Buffer.from(svg)).png({ quality: 90 }).toBuffer()
+    const png = await cachedPng(svg, 'png-q90', () => sharp(Buffer.from(svg)).png({ quality: 90 }).toBuffer())
     writeFileSync(join(outDir, `${r.slug}.png`), png)
     n++
   }
   for (const c of comparisons) {
     const svg = comparisonSvg(c.title, c.category, c.picks.length)
-    const png = await sharp(Buffer.from(svg)).png({ quality: 90 }).toBuffer()
+    const png = await cachedPng(svg, 'png-q90', () => sharp(Buffer.from(svg)).png({ quality: 90 }).toBuffer())
     writeFileSync(join(outDir, `${c.slug}.png`), png)
     n++
   }

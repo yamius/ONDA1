@@ -11,7 +11,8 @@
  * through a private fontconfig file, so the output is identical on Windows and on the
  * Linux build container and never depends on system fonts.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'fs'
+import { createHash } from 'crypto'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs'
 import { join, dirname } from 'path'
 import { tmpdir } from 'os'
 import { fileURLToPath } from 'url'
@@ -138,13 +139,34 @@ for (const [lang, slugs] of Object.entries(liveGlossarySlugsByLang)) {
   }
 }
 
+// Content-addressed cache: a card is re-rendered only when its SVG (text, layout, colours) or the
+// fonts change. Kept under node_modules/.cache, which Vercel restores between builds.
+const CACHE = join(ROOT, 'node_modules', '.cache', 'onda-glossary-cards')
+mkdirSync(CACHE, { recursive: true })
+const fontsHash = createHash('sha1')
+for (const f of readdirSync(join(ROOT, 'scripts', 'fonts')).sort()) fontsHash.update(f).update(readFileSync(join(ROOT, 'scripts', 'fonts', f)))
+const FONTS = fontsHash.digest('hex')
+
 let n = 0
-for (const j of jobs) {
-  const dir = join(ROOT, 'dist', 'images', 'glossary', j.lang)
-  mkdirSync(dir, { recursive: true })
-  const png = await sharp(Buffer.from(cardSvg(j.title, j.category, j.desc))).png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer()
-  writeFileSync(join(dir, `${j.slug}.png`), png)
-  n++
+let hits = 0
+let next = 0
+const worker = async () => {
+  while (next < jobs.length) {
+    const j = jobs[next++]
+    const dir = join(ROOT, 'dist', 'images', 'glossary', j.lang)
+    mkdirSync(dir, { recursive: true })
+    const svg = cardSvg(j.title, j.category, j.desc)
+    const cached = join(CACHE, `${createHash('sha1').update(FONTS).update(svg).digest('hex')}.png`)
+    let png: Buffer
+    if (existsSync(cached)) { png = readFileSync(cached); hits++ }
+    else {
+      png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer()
+      writeFileSync(cached, png)
+    }
+    writeFileSync(join(dir, `${j.slug}.png`), png)
+    n++
+  }
 }
+await Promise.all(Array.from({ length: 4 }, worker))
 const langs = [...new Set(jobs.map((j) => j.lang))].join(', ')
-console.log(`[glossary-cards] generated ${n} cards (${langs}) → dist/images/glossary/`)
+console.log(`[glossary-cards] ${n} cards (${hits} from cache) (${langs}) → dist/images/glossary/`)
