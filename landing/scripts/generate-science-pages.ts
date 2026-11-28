@@ -22,7 +22,7 @@
  */
 import matter from 'gray-matter'
 import { createHash } from 'node:crypto'
-import { execSync } from 'node:child_process'
+import { execFile, execSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { FACTS, resolveFacts, type FactLang } from '../src/data/science/facts'
@@ -76,7 +76,39 @@ function imageSize(rel: string): { w: number; h: number } | null {
   return null
 }
 
+// Last-commit date of every science file, looked up up front with 16 `git log -1` calls in parallel
+// (was one blocking call per file per language — ~800 sequential child processes, most of this
+// script's run time). Same per-file command as before, so the dates are identical: a single
+// directory-wide `git log` would also see side-branch commits that per-file history simplification hides.
+const GIT_DATES = new Map<string, string>()
+{
+  const files: string[] = []
+  const walk = (d: string) => {
+    if (!existsSync(d)) return
+    for (const f of readdirSync(d)) {
+      const p = join(d, f)
+      if (statSync(p).isDirectory()) walk(p)
+      else if (f.endsWith('.md')) files.push(p)
+    }
+  }
+  walk(DIR)
+  walk(I18N_DIR)
+  let next = 0
+  const worker = async () => {
+    while (next < files.length) {
+      const f = files[next++]
+      const d = await new Promise<string>((res) =>
+        execFile('git', ['log', '-1', '--format=%cs', '--', f], { cwd: ROOT, encoding: 'utf8' }, (e, out) => res(e ? '' : String(out).trim())),
+      )
+      if (d) GIT_DATES.set(f, d)
+    }
+  }
+  await Promise.all(Array.from({ length: 16 }, worker))
+}
+
 function lastModified(file: string): string {
+  const hit = GIT_DATES.get(file)
+  if (hit) return hit
   try {
     const d = execSync(`git log -1 --format=%cs -- "${file}"`, { cwd: ROOT, encoding: 'utf8' }).trim()
     if (d) return d

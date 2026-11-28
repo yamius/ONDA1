@@ -78,7 +78,10 @@ if (!SHARD && JOBS > 1) {
   process.exit(0)
 }
 const [shardIndex, shardCount] = SHARD ? SHARD.split('/').map(Number) : [0, 1]
-const routes = shardCount > 1 ? allRoutes.filter((_r, i) => i % shardCount === shardIndex) : allRoutes
+// PRERENDER_FILTER (regex) limits the run to matching routes — for timing / A-B checks only.
+const routeFilter = process.env.PRERENDER_FILTER ? new RegExp(process.env.PRERENDER_FILTER) : null
+const filteredRoutes = routeFilter ? allRoutes.filter((r) => routeFilter.test(r)) : allRoutes
+const routes = shardCount > 1 ? filteredRoutes.filter((_r, i) => i % shardCount === shardIndex) : filteredRoutes
 const SHARD_LABEL = shardCount > 1 ? ` [${shardIndex + 1}/${shardCount}]` : ''
 
 /**
@@ -780,6 +783,18 @@ console.log(`[prerender]${SHARD_LABEL} start — ${routes.length} routes, render
 const dom = new JSDOM(template)
 const sharedDoc = dom.window.document
 const sharedRoot = sharedDoc.getElementById('root')
+// The page shell is serialized ONCE with a marker in #root; each route's renderToString output is then
+// spliced into that string. Re-parsing every page into JSDOM and serializing it back (the old way,
+// still available with PRERENDER_DOM=1 for A/B diffs) only re-encoded the same markup and cost most
+// of the prerender time.
+const USE_DOM = process.env.PRERENDER_DOM === '1'
+const ROOT_MARK = '<!--onda-prerender-root-->'
+if (sharedRoot) sharedRoot.innerHTML = ROOT_MARK
+const [shellHead, shellTail] = (() => {
+  const shell = dom.serialize()
+  const i = shell.indexOf(ROOT_MARK)
+  return i < 0 ? [shell, ''] : [shell.slice(0, i), shell.slice(i + ROOT_MARK.length)]
+})()
 
 let done = 0
 let failed = 0
@@ -828,9 +843,13 @@ for (const route of routes) {
 
     const html = renderToString(createApp(route, lang))
     // Reuse the shared JSDOM window — see the hoisted construction above.
-    if (sharedRoot) sharedRoot.innerHTML = html
-
-    let out = dom.serialize()
+    let out: string
+    if (USE_DOM) {
+      if (sharedRoot) sharedRoot.innerHTML = html
+      out = dom.serialize()
+    } else {
+      out = shellHead + html + shellTail
+    }
     // GTM runs site-wide, on every page, on purpose (analytics for articles/tools/reviews,
     // not just the homepage). There used to be a `route !== '/'` strip here meant to keep
     // GTM to the homepage, but its head-block regex never matched the real opener comment
