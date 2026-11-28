@@ -37,6 +37,17 @@ const article: Article = {
 
 ---
 
+## Quick answer
+
+| Question | Short answer |
+|---|---|
+| Does one low reading matter? | Rarely; a single value is mostly that day's noise |
+| What is the real signal? | Several low mornings below your own baseline |
+| Usual causes | Poor or short sleep, alcohol, hard training without recovery, stress that hasn't switched off, a bug coming on |
+| What to do | Protect tonight's sleep, skip the evening drink, hydrate, make training easy |
+| Fastest lever | Slow breathing |
+| Is it a diagnosis? | No. If it comes with worrying symptoms, talk to a doctor |
+
 ## Section 1: First, don't over-read a single number
 
 HRV is *gloriously* noisy. It swings with when you measured, your posture, last night's alcohol, a late meal, a stressful thought, even talking. A low reading on any given morning is, more often than not, just that day's noise — not a trend and not a diagnosis.

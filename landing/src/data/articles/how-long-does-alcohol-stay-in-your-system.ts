@@ -36,6 +36,17 @@ const article: Article = {
 
 ---
 
+## Quick answer
+
+| Question | Short answer |
+|---|---|
+| How fast does the body clear alcohol? | About 0.015% BAC per hour on average, close to one standard drink (14 g) per hour; the real range is roughly 0.010–0.035% per hour |
+| How long from 0.08% to zero? | About five hours |
+| Can coffee, a cold shower or food speed it up? | No. Food lowers the peak, caffeine masks drowsiness; only time clears alcohol |
+| How long is it detectable? | In urine up to about 12–24 hours; specialised EtG tests for days (detection, not intoxication) |
+| What does it do to sleep? | Less REM, more awakenings and lower overnight HRV |
+| Practical tip | Finish your last drink at least 3 hours before bed |
+
 ## Section 1: How fast does alcohol leave your body?
 
 Once it’s in your blood, alcohol is eliminated at approximately **0.015% BAC per hour** on average — close to **one standard drink (14 g) per hour**. The real range is roughly 0.010–0.035% per hour: it tends to be faster in people who have eaten and in heavy drinkers, but nothing you do (coffee, a cold shower) speeds it up. So a blood-alcohol level of 0.08% takes about five hours to reach zero; four or five drinks in an evening can mean alcohol in your system past 4–6 hours, sometimes into the next morning.

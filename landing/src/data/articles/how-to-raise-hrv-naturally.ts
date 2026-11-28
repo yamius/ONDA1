@@ -38,6 +38,17 @@ const article: Article = {
 
 ---
 
+## Quick answer
+
+| Question | Short answer |
+|---|---|
+| Biggest single lever | Regular, sufficient sleep |
+| Fastest suppressor | Alcohol, even a couple of drinks |
+| Training | Aerobic base work raises HRV over time; training without recovery lowers it |
+| Also lower overnight HRV | Late caffeine, late meals, chronic stress |
+| What raises HRV within minutes? | Slow, paced breathing; practised regularly it can lift your baseline |
+| Is it a treatment? | No. It is a practice, not a medical treatment |
+
 ## Section 1: What is HRV?
 
 HRV is the tiny beat-to-beat variation in your pulse. Counterintuitively, *more* variation is better: it means your [parasympathetic](/glossary/parasympathetic-nervous-system) "rest" branch, carried by the [vagus nerve](/glossary/vagus-nerve), is active and your heart is responsive rather than locked into a rigid metronome. Low HRV tends to track stress, fatigue, poor sleep and under-recovery; higher HRV tracks a system with headroom.

@@ -354,8 +354,48 @@ function buildFull(index: string): string {
 const enIndex = buildIndex('en')
 const full = buildFull(enIndex)
 
-writeFileSync(join(distDir, 'llms.txt'), enIndex)
+// Most-read / most-cited articles (GSC 2026-10/11) — the short llms.txt lists only these; every other
+// article stays in /llms-index.txt. Slugs that no longer exist are skipped.
+const KEY_ARTICLES = [
+  'normal-hrv-by-age', 'resting-heart-rate-by-age', 'how-much-alcohol-lowers-hrv', 'how-long-does-alcohol-stay-in-your-system',
+  'alpha-brain-waves', 'how-to-measure-hrv-consistently', 'why-is-my-apple-watch-hrv-low', 'what-to-do-after-low-hrv-reading', 'how-to-raise-hrv-naturally',
+  'apple-watch-recovery-hrv-vs-overall-hrv', 'box-breathing-how-it-works', 'physiological-sigh', '4-7-8-breathing',
+  'coherent-breathing-guide', 'cardiac-coherence-365-method', 'vagus-nerve-exercises', 'how-to-lower-cortisol',
+  'nicotine-vaping-hrv-heart-rate', 'eating-late-heart-rate-sleep', 'meditation-with-measurable-progress',
+]
+
+/** The short llms.txt (~25 KB): product, how it measures, Science, Psychology, Tools, key articles and
+ * the review hub. AI crawlers often read only the start of a file, so the 250 KB link index moved to
+ * /llms-index.txt and the full bodies stay in /llms-full.txt. */
+function buildShort(index: string): string {
+  const sec = (title: string) => {
+    const m = index.match(new RegExp(`\\n## ${title.replace(/[()]/g, '\\$&')}[^\\n]*\\n[\\s\\S]*?(?=\\n## |$)`))
+    return m ? m[0].trim() : ''
+  }
+  const bySlug = new Map(articles.map((a) => [a.slug, a]))
+  const keyLines = KEY_ARTICLES.filter((s) => bySlug.has(s)).map((s) => {
+    const a = bySlug.get(s)!
+    return `- [${a.title}](${SITE_URL}/articles/${s}): ${a.description}`
+  })
+  return [
+    HEADER.replace(
+      '- For full article and glossary bodies in markdown, use /llms-full.txt.',
+      `- This is the short index. Every page (all ${articles.length} articles, ${glossaryTerms.length} glossary terms, all reviews): ${SITE_URL}/llms-index.txt. Full markdown bodies: ${SITE_URL}/llms-full.txt.`,
+    ),
+    sec('Core pages'),
+    sec('Psychology'),
+    sec('Tools (free calculators)'),
+    `## Key articles\n\n${keyLines.join('\n')}\n- [All articles by topic](${SITE_URL}/articles)`,
+    `## Reviews\n\nIndependent, criteria-based reviews of wellness wearables, apps and biohacking devices: ${SITE_URL}/reviews (scoring methodology: ${SITE_URL}/reviews/methodology). All ${reviews.length} reviews and ${comparisons.length + headToHeads.length} comparisons are listed in ${SITE_URL}/llms-index.txt.`,
+    `## More\n\n- [Full link index](${SITE_URL}/llms-index.txt)\n- [Full text (markdown)](${SITE_URL}/llms-full.txt)\n- [Glossary](${SITE_URL}/glossary)\n- [Privacy Policy](${SITE_URL}/privacy)`,
+  ].filter(Boolean).join('\n\n') + '\n'
+}
+
+const shortIndex = buildShort(enIndex)
+writeFileSync(join(distDir, 'llms.txt'), shortIndex)
+writeFileSync(join(distDir, 'llms-index.txt'), enIndex)
 writeFileSync(join(distDir, 'llms-full.txt'), full)
+console.log(`[llms-txt] short llms.txt ${(shortIndex.length / 1024).toFixed(1)}KB, llms-index.txt ${(enIndex.length / 1024).toFixed(1)}KB`)
 
 // Per-locale index files. We do NOT emit a per-locale llms-full.txt because
 // glossary bodies and most articles' content fields are still EN-only —

@@ -25,6 +25,17 @@ const article: Article = {
   content: `
 A low [HRV](/science/concepts/heart-rate-variability) number on your Apple Watch is usually less alarming than it looks. Apple Watch measures a different kind of HRV than most rings and bands, it takes short readings at random moments, and one value on its own says very little. Here is how to read it.
 
+## Quick answer
+
+| Question | Short answer |
+|---|---|
+| What does Apple Watch measure? | SDNN, from readings of about a minute taken a few times a day |
+| What do Oura, Whoop and Garmin report? | RMSSD-type values averaged over sleep |
+| Can you compare Apple Watch with a ring? | No: different metric and different timing |
+| Is there an age table for Apple Watch HRV? | None we can vouch for; compare with your own weekly average |
+| Common reasons for a low reading | Timing, short sleep, alcohol, hard training, illness or stress, a loose watch |
+| When to see a doctor | Low for more than a couple of weeks with symptoms; emergency services for chest pain, fainting or severe breathlessness |
+
 ## Apple Watch measures SDNN, not RMSSD
 
 Heart rate variability (HRV) is the small variation in time between heartbeats. Devices summarise it in different ways:

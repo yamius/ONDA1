@@ -9,6 +9,8 @@ interface Shot {
 function PhoneShot({ n, caption, alt }: { n: number; caption: string; alt: string }) {
   return (
     <figure className="flex flex-col items-center">
+      <picture>
+      <source type="image/avif" srcSet={`/images/home/showcase-${n}-v2.avif`} />
       <img
         src={`/images/home/showcase-${n}-v2.webp`}
         alt={alt}
@@ -17,6 +19,7 @@ function PhoneShot({ n, caption, alt }: { n: number; caption: string; alt: strin
         height="1252"
         className="w-full max-w-[230px] [filter:drop-shadow(0_0_24px_rgba(45,212,191,0.45))]"
       />
+      </picture>
       <figcaption className="mt-4 max-w-[230px] text-center font-mono text-[11px] leading-relaxed text-white/45">
         {caption}
       </figcaption>

@@ -850,6 +850,11 @@ for (const route of routes) {
     } else {
       out = shellHead + html + shellTail
     }
+    // The template preloads the homepage hero background (LCP of / only). Every other page never shows
+    // it, yet downloaded it at high priority, competing with that page's own LCP — keep it on homes only.
+    if (route !== '/' && !/^\/[a-z]{2}$/.test(route)) {
+      out = out.replace(/<link rel="preload" as="image" type="image\/webp"[^>]*onda-life-hrv-consciousness-hero[^>]*>\s*/, '')
+    }
     // GTM runs site-wide, on every page, on purpose (analytics for articles/tools/reviews,
     // not just the homepage). There used to be a `route !== '/'` strip here meant to keep
     // GTM to the homepage, but its head-block regex never matched the real opener comment

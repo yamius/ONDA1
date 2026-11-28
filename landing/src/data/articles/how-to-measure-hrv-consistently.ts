@@ -38,6 +38,16 @@ const article: Article = {
 
 ---
 
+## Quick answer
+
+| Question | Short answer |
+|---|---|
+| Why do readings jump? | Time of day, posture and breathing all change HRV |
+| The one rule | Same conditions every time, so only you change |
+| Most controlled reading | The overnight average |
+| Spot-reading checklist | Same time (morning), same position, before caffeine, food or exercise, breathe normally, sit still for a minute |
+| Common mistake | Slowing your breathing on purpose during the reading, which inflates HRV |
+
 ## Section 1: Why does HRV change so much from reading to reading?
 
 [Heart-rate variability](/glossary/heart-rate-variability) moves so much because it reflects moment-to-moment activity of your [autonomic nervous system](/science/concepts/autonomic-nervous-system) — not a single "balance" dial — and that activity shifts constantly. Time of day moves it — HRV follows a circadian curve. Posture moves it — lying, sitting and standing give different numbers. Your breathing moves it hardest of all — [slow breathing](/science/evidence/slow-breathing) inflates it, fast breathing deflates it. Recent caffeine, a recent meal, a recent workout, alcohol the night before, even talking or a stray stressful thought all shift the reading.

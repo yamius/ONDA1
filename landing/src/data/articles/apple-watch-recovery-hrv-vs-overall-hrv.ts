@@ -43,6 +43,17 @@ const article: Article = {
 
 ---
 
+## Quick answer
+
+| Question | Short answer |
+|---|---|
+| What changed in September 2026? | Series 12 and Ultra 4 on watchOS 27 sample HRV about every 5 minutes and report two HRV numbers |
+| Recovery HRV | For day-to-day stress and recovery; Overnight Vitals compares it with your personal baseline |
+| Overall HRV | A broader view, for general and cardiovascular-health context |
+| Why don't they match? | Two different calculations from the same heartbeats; neither is wrong |
+| Which formula does each use? | Apple has not published it |
+| What changed in HealthKit? | An RMSSD data type was added alongside SDNN |
+
 ## Section 1: What Apple actually changed
 
 The Series 12 and Ultra 4, announced in September 2026, ship with a new **Health Sensing System** — new optical and electrical heart sensors — and three things changed at once (Apple Newsroom, September 2026):

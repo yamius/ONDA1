@@ -37,6 +37,16 @@ const article: Article = {
 
 ---
 
+## Quick answer
+
+| Question | Short answer |
+|---|---|
+| What is the vagus nerve? | The main nerve of the parasympathetic "rest-and-digest" system, from the brainstem to the heart, lungs and gut |
+| How do you know an exercise works? | HRV rises and you return to calm faster after stress |
+| Best-evidenced exercise | Slow, long-exhale breathing |
+| Other options | Humming or chanting, cold water on the face, slow social contact |
+| What is mostly hype | One-move "vagus resets" that promise to cure anxiety or inflammation, most supplements and gadgets |
+
 ## What is the vagus nerve, in plain terms?
 
 The [vagus nerve](/science/concepts/vagus-nerve) is the main nerve of the [parasympathetic](/glossary/parasympathetic-nervous-system) system, running from the brainstem to the heart, lungs and gut. Most of its traffic goes *up*, not down: roughly 80–90% of its fibres are sensory (afferent), carrying signals about the state of your organs to the brain, while the remaining 10–20% carry commands back to the body (Breit 2018). On the "down" side, vagal fibres release acetylcholine at the heart, which slows the heartbeat — that is the brake the exercises below lean on.

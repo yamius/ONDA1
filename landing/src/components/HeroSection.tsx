@@ -186,6 +186,8 @@ export function HeroSection() {
 
           {/* Right: the in-session money shot (training, not a dashboard) */}
           <div className="w-full max-w-[240px] md:max-w-[300px] md:flex-shrink-0">
+            <picture>
+            <source type="image/avif" srcSet="/images/home/hero-phone-v3.avif" />
             <img
               src="/images/home/hero-phone-v3.webp"
               alt="ONDA live coherence training session — breathing timer, live heart-rhythm wave, and coherence score"
@@ -194,6 +196,7 @@ export function HeroSection() {
               fetchPriority="high"
               className="mx-auto w-full [filter:drop-shadow(0_0_26px_rgba(45,212,191,0.38))_drop-shadow(0_0_50px_rgba(45,212,191,0.18))]"
             />
+            </picture>
           </div>
         </div>
 

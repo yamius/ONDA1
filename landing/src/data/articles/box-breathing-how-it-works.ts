@@ -37,6 +37,17 @@ const article: Article = {
 
 ---
 
+## Quick answer
+
+| Question | Short answer |
+|---|---|
+| The pattern | Inhale 4, hold 4, exhale 4, hold 4 |
+| How it works | Slows breathing toward about six breaths per minute, shifting you out of fight-or-flight |
+| Best for | Steady focus under pressure, without making you sleepy |
+| Box or 4-7-8? | 4-7-8 is the stronger off-switch for sleep |
+| Fastest everyday calm | A longer exhale than inhale (for example 4-6) |
+| If you feel light-headed | Shorten the counts |
+
 ## Section 1: How does box breathing work?
 
 Box breathing works by slowing your breath toward about six breaths per minute, which shifts you out of fight-or-flight. You can't consciously command your heart rate or your stress chemistry — but breathing is the one autonomic function you *can* drive manually, and it back-propagates to the rest of the system. Slow, paced breathing at around six breaths per minute shifts the balance toward the [parasympathetic](/glossary/parasympathetic-nervous-system) ("rest-and-digest") branch, raises [heart-rate variability](/glossary/heart-rate-variability) and lowers arousal (Zaccaro 2018; Lehrer & Gevirtz 2014).

@@ -37,6 +37,16 @@ const article: Article = {
 
 ---
 
+## Quick answer
+
+| Question | Short answer |
+|---|---|
+| The pattern | Slow, even breaths, inhale about 5 s and exhale about 5 s, no holds |
+| Why about six a minute? | It is the cardiovascular resonance frequency (0.1 Hz), where HRV swings widest |
+| Is it six for everyone? | No, personal resonance is about 4.5–7 breaths per minute |
+| How much practice? | One or two sessions of 10–20 minutes most days |
+| Coherent vs box or 4-7-8 | Coherent is hold-free and built for HRV and daily practice; box and 4-7-8 suit acute calm or sleep |
+
 ## Section 1: Why breathe at about 6 breaths a minute?
 
 Around six breaths per minute (0.1 Hz) is the **[resonance frequency](/science/mechanisms/breathing-and-hrv)** of the cardiovascular system. Breathe there and you maximally stimulate the baroreflex — the loop that buffers blood pressure — driving large, [coherent heart-rate oscillations](/science/concepts/coherence) and shifting the balance toward the [parasympathetic](/glossary/parasympathetic-nervous-system) branch via the [vagus nerve](/glossary/vagus-nerve) (Lehrer 2003; Lehrer & Gevirtz 2014). This is the engine of [HRV biofeedback](/science/evidence/hrv-biofeedback).

@@ -43,6 +43,8 @@ export function ProofSection() {
           {/* Right: the in-app science screen */}
           <div className="w-full max-w-[220px] md:flex-shrink-0">
             <figure className="flex flex-col items-center">
+              <picture>
+              <source type="image/avif" srcSet="/images/home/proof-v2.avif" />
               <img
                 src="/images/home/proof-v2.webp"
                 alt={t('proof.shotAlt')}
@@ -51,6 +53,7 @@ export function ProofSection() {
                 height="1252"
                 className="w-full [filter:drop-shadow(0_0_24px_rgba(45,212,191,0.45))]"
               />
+              </picture>
               <figcaption className="mt-4 text-center font-mono text-[11px] leading-relaxed text-white/45">
                 {t('proof.shotCaption')}
               </figcaption>
