@@ -15,7 +15,7 @@
  * Pass `priority` for above-the-fold / LCP images: disables lazy loading
  * and sets fetchpriority=high.
  */
-import { IMAGE_DIMENSIONS } from '../data/image-manifest.generated'
+import { IMAGE_DIMENSIONS, RESPONSIVE_WEBP } from '../data/image-manifest.generated'
 
 interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string
@@ -55,9 +55,12 @@ export function OptimizedImage({
   const finalHeight = height ?? dims?.height
 
   const isRaster = /\.(png|jpg|jpeg)$/i.test(src)
+  // A .webp passed directly (article cards do this) still gets the AVIF + 640w <picture> when the
+  // build produced the full variant set for it — cards used to download the 1280 px file for a 384 px slot.
+  const webpBase = !isRaster && RESPONSIVE_WEBP.has(src) ? src.slice(0, -5) : null
 
   // Fallback for non-raster sources (svg, already-encoded webp/avif passed directly).
-  if (!isRaster) {
+  if (!isRaster && !webpBase) {
     return (
       <img
         src={src}
@@ -72,10 +75,11 @@ export function OptimizedImage({
     )
   }
 
-  const webpSrc = src.replace(/\.(png|jpg|jpeg)$/i, '.webp')
-  const avifSrc = src.replace(/\.(png|jpg|jpeg)$/i, '.avif')
-  const webp640 = src.replace(/\.(png|jpg|jpeg)$/i, '-640w.webp')
-  const avif640 = src.replace(/\.(png|jpg|jpeg)$/i, '-640w.avif')
+  const base = webpBase ?? src.replace(/\.(png|jpg|jpeg)$/i, '')
+  const webpSrc = `${base}.webp`
+  const avifSrc = `${base}.avif`
+  const webp640 = `${base}-640w.webp`
+  const avif640 = `${base}-640w.avif`
 
   // Build srcsets only when responsive variants exist (assumed by build).
   const avifSrcSet = responsive ? `${avif640} 640w, ${avifSrc} 1280w` : avifSrc

@@ -139,6 +139,7 @@ export function ArticlesPage() {
             <div className="aspect-video w-full overflow-hidden border-b border-white/5">
               <OptimizedImage
                 src={article.image}
+                sizes="(max-width: 768px) 100vw, 50vw"
                 alt={article.title}
                 loading="lazy"
                 width={640}
@@ -227,6 +228,7 @@ export function ArticlesPage() {
                       <div className="aspect-video w-full overflow-hidden border-b border-white/5">
                         <OptimizedImage
                           src={img}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px"
                           alt={hc?.imageAlt || hc?.name || hub.name}
                           loading="lazy"
                           width={640}

@@ -55,6 +55,7 @@ export function ArticlesSection() {
                 <div className="relative h-24 overflow-hidden rounded-t-xl">
                   <OptimizedImage
                     src={article.image}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px"
                     alt={article.imageAlt ?? article.title}
                     title={article.imageTitle}
                     loading="lazy"

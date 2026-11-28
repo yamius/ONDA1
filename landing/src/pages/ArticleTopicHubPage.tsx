@@ -81,6 +81,7 @@ export function ArticleTopicHubPage() {
               <div className="aspect-video w-full overflow-hidden border-b border-white/5 md:border-b-0 md:border-r">
                 <OptimizedImage
                   src={startHere.image}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   alt={lang === 'en' ? startHere.imageAlt ?? startHere.title : titleOf(startHere)}
                   width={640}
                   height={360}
@@ -218,6 +219,7 @@ function ArticleGrid({
             <div className="aspect-video w-full overflow-hidden border-b border-white/5">
               <OptimizedImage
                 src={a.image}
+                sizes="(max-width: 768px) 100vw, 50vw"
                 alt={lang === 'en' ? a.imageAlt ?? a.title : titleOf(a)}
                 loading="lazy"
                 width={640}
