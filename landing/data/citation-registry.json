@@ -7713,6 +7713,25 @@
    "source": "crossref",
    "verifiedAt": "2026-10-07"
   },
+  "doi:10.1111/cen.15299": {
+   "kind": "doi",
+   "valid": true,
+   "title": "Evaluation of Cardiac Autonomic Function in Patients With Alteration in Thyroid Hormones: Systematic Literature Review",
+   "firstAuthor": "Silva",
+   "authors": [
+    "Silva",
+    "Souza",
+    "Júnior",
+    "Vieira",
+    "Matheus",
+    "Alves",
+    "Cunha"
+   ],
+   "year": 2025,
+   "journal": "Clinical Endocrinology",
+   "source": "crossref",
+   "verifiedAt": "2026-11-29"
+  },
   "doi:10.1111/ejn.16087": {
    "kind": "doi",
    "valid": true,
@@ -11139,6 +11158,26 @@
    "source": "crossref",
    "verifiedAt": "2026-10-11"
   },
+  "doi:10.1371/journal.pone.0269277": {
+   "kind": "doi",
+   "valid": true,
+   "title": "Heart rate variability in hypothyroid patients: A systematic review and meta-analysis",
+   "firstAuthor": "Brusseau",
+   "authors": [
+    "Brusseau",
+    "Tauveron",
+    "Bagheri",
+    "Ugbolue",
+    "Magnon",
+    "Navel",
+    "Bouillon-Minois",
+    "Dutheil"
+   ],
+   "year": 2022,
+   "journal": "PLOS ONE",
+   "source": "crossref",
+   "verifiedAt": "2026-11-29"
+  },
   "doi:10.1371/journal.pone.0286023": {
    "kind": "doi",
    "valid": true,
@@ -13259,6 +13298,26 @@
    "source": "crossref",
    "verifiedAt": "2026-11-13"
   },
+  "doi:10.3390/biomedicines10081982": {
+   "kind": "doi",
+   "valid": true,
+   "title": "Effect of Hyperthyroidism Treatments on Heart Rate Variability: A Systematic Review and Meta-Analysis",
+   "firstAuthor": "Brusseau",
+   "authors": [
+    "Brusseau",
+    "Tauveron",
+    "Bagheri",
+    "Ugbolue",
+    "Magnon",
+    "Bouillon-Minois",
+    "Navel",
+    "Dutheil"
+   ],
+   "year": 2022,
+   "journal": "Biomedicines",
+   "source": "crossref",
+   "verifiedAt": "2026-11-29"
+  },
   "doi:10.3390/biomedicines13030700": {
    "kind": "doi",
    "valid": true,
@@ -13399,6 +13458,26 @@
    "source": "crossref",
    "verifiedAt": "2026-10-08"
   },
+  "doi:10.3390/ijerph19063606": {
+   "kind": "doi",
+   "valid": true,
+   "title": "Heart Rate Variability in Hyperthyroidism: A Systematic Review and Meta-Analysis",
+   "firstAuthor": "Brusseau",
+   "authors": [
+    "Brusseau",
+    "Tauveron",
+    "Bagheri",
+    "Ugbolue",
+    "Magnon",
+    "Bouillon-Minois",
+    "Navel",
+    "Dutheil"
+   ],
+   "year": 2022,
+   "journal": "International Journal of Environmental Research and Public Health",
+   "source": "crossref",
+   "verifiedAt": "2026-11-29"
+  },
   "doi:10.3390/ijms22115882": {
    "kind": "doi",
    "valid": true,
@@ -13444,6 +13523,23 @@
    "journal": "Journal of Clinical Medicine",
    "source": "crossref",
    "verifiedAt": "2026-10-07"
+  },
+  "doi:10.3390/jcm14248755": {
+   "kind": "doi",
+   "valid": true,
+   "title": "Impact of Thyroid Hormone Imbalance on Electrocardiographic Parameters: Systematic Review and Meta-Analysis",
+   "firstAuthor": "Kłosowicz",
+   "authors": [
+    "Kłosowicz",
+    "Urbańczuk",
+    "Burbelka",
+    "Gala-Błądzińska",
+    "Balawender"
+   ],
+   "year": 2025,
+   "journal": "Journal of Clinical Medicine",
+   "source": "crossref",
+   "verifiedAt": "2026-11-29"
   },
   "doi:10.3390/jcm15103802": {
    "kind": "doi",
@@ -22108,6 +22204,27 @@
    "source": "pubmed",
    "verifiedAt": "2026-10-08"
   },
+  "pmid:35329294": {
+   "kind": "pmid",
+   "valid": true,
+   "title": "Heart Rate Variability in Hyperthyroidism: A Systematic Review and Meta-Analysis.",
+   "firstAuthor": "Brusseau",
+   "authors": [
+    "Brusseau",
+    "Tauveron",
+    "Bagheri",
+    "Ugbolue",
+    "Magnon",
+    "Bouillon-Minois",
+    "Navel",
+    "Dutheil"
+   ],
+   "year": 2022,
+   "journal": "Int J Environ Res Public Health",
+   "doi": "10.3390/ijerph19063606",
+   "source": "pubmed",
+   "verifiedAt": "2026-11-29"
+  },
   "pmid:35438084": {
    "kind": "pmid",
    "valid": true,
@@ -22228,6 +22345,27 @@
    "source": "pubmed",
    "verifiedAt": "2026-10-05"
   },
+  "pmid:35657799": {
+   "kind": "pmid",
+   "valid": true,
+   "title": "Heart rate variability in hypothyroid patients: A systematic review and meta-analysis.",
+   "firstAuthor": "Brusseau",
+   "authors": [
+    "Brusseau",
+    "Tauveron",
+    "Bagheri",
+    "Ugbolue",
+    "Magnon",
+    "Navel",
+    "Bouillon-Minois",
+    "Dutheil"
+   ],
+   "year": 2022,
+   "journal": "PLoS One",
+   "doi": "10.1371/journal.pone.0269277",
+   "source": "pubmed",
+   "verifiedAt": "2026-11-29"
+  },
   "pmid:35663910": {
    "kind": "pmid",
    "valid": true,
@@ -22339,6 +22477,27 @@
    "doi": "10.3389/fneur.2022.910794",
    "source": "pubmed",
    "verifiedAt": "2026-10-07"
+  },
+  "pmid:36009529": {
+   "kind": "pmid",
+   "valid": true,
+   "title": "Effect of Hyperthyroidism Treatments on Heart Rate Variability: A Systematic Review and Meta-Analysis.",
+   "firstAuthor": "Brusseau",
+   "authors": [
+    "Brusseau",
+    "Tauveron",
+    "Bagheri",
+    "Ugbolue",
+    "Magnon",
+    "Bouillon-Minois",
+    "Navel",
+    "Dutheil"
+   ],
+   "year": 2022,
+   "journal": "Biomedicines",
+   "doi": "10.3390/biomedicines10081982",
+   "source": "pubmed",
+   "verifiedAt": "2026-11-29"
   },
   "pmid:36030561": {
    "kind": "pmid",
@@ -24325,6 +24484,26 @@
    "source": "pubmed",
    "verifiedAt": "2026-11-14"
   },
+  "pmid:40611457": {
+   "kind": "pmid",
+   "valid": true,
+   "title": "Evaluation of Cardiac Autonomic Function in Patients With Alteration in Thyroid Hormones: Systematic Literature Review.",
+   "firstAuthor": "Silva",
+   "authors": [
+    "Silva",
+    "Souza",
+    "Júnior MLRDS",
+    "Vieira",
+    "Matheus",
+    "Alves",
+    "Cunha"
+   ],
+   "year": 2025,
+   "journal": "Clin Endocrinol (Oxf)",
+   "doi": "10.1111/cen.15299",
+   "source": "pubmed",
+   "verifiedAt": "2026-11-29"
+  },
   "pmid:40715924": {
    "kind": "pmid",
    "valid": true,
@@ -24964,6 +25143,24 @@
    "doi": "10.1111/aphw.70107",
    "source": "pubmed",
    "verifiedAt": "2026-10-10"
+  },
+  "pmid:41464657": {
+   "kind": "pmid",
+   "valid": true,
+   "title": "Impact of Thyroid Hormone Imbalance on Electrocardiographic Parameters: Systematic Review and Meta-Analysis.",
+   "firstAuthor": "Kłosowicz",
+   "authors": [
+    "Kłosowicz",
+    "Urbańczuk",
+    "Burbelka",
+    "Gala-Błądzińska",
+    "Balawender"
+   ],
+   "year": 2025,
+   "journal": "J Clin Med",
+   "doi": "10.3390/jcm14248755",
+   "source": "pubmed",
+   "verifiedAt": "2026-11-29"
   },
   "pmid:41501316": {
    "kind": "pmid",
