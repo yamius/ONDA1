@@ -854,6 +854,8 @@ for (const route of routes) {
     // it, yet downloaded it at high priority, competing with that page's own LCP — keep it on homes only.
     if (route !== '/' && !/^\/[a-z]{2}$/.test(route)) {
       out = out.replace(/<link rel="preload" as="image" type="image\/webp"[^>]*onda-life-hrv-consciousness-hero[^>]*>\s*/, '')
+      // Same for the HomePage chunk modulepreload: an extra 27 KB request on every non-home page view.
+      out = out.replace(/\s*<link rel="modulepreload" crossorigin="?"? href="\/assets\/HomePage-[^"]+\.js">/, '')
     }
     // GTM runs site-wide, on every page, on purpose (analytics for articles/tools/reviews,
     // not just the homepage). There used to be a `route !== '/'` strip here meant to keep
